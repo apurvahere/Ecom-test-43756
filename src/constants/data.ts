@@ -75,7 +75,8 @@ export const mockProducts: Product[] = [
     description: 'Detects motion in your home.',
     price: 29.99,
     originalPrice: 59.98,
-    image: 'https://images.unsplash.com/photo-1586522564263-2283a00fdfbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image:
+      'https://images.unsplash.com/photo-1586522564263-2283a00fdfbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
     category: 'sensor',
   },
   {
@@ -84,7 +85,8 @@ export const mockProducts: Product[] = [
     description: 'Connects your sensors to the internet.',
     price: 0,
     originalPrice: 29.92,
-    image: 'https://images.unsplash.com/photo-1558089687-f282ffcbc126?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image:
+      'https://images.unsplash.com/photo-1558089687-f282ffcbc126?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
     category: 'sensor',
   },
   {
@@ -93,7 +95,8 @@ export const mockProducts: Product[] = [
     description: 'Store video locally.',
     price: 20.98,
     originalPrice: 41.96,
-    image: 'https://images.unsplash.com/photo-1624434207284-727cf0e6ea8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image:
+      'https://images.unsplash.com/photo-1624434207284-727cf0e6ea8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
     category: 'accessory',
   },
   {
@@ -102,7 +105,8 @@ export const mockProducts: Product[] = [
     description: 'Cloud storage and advanced AI.',
     price: 9.99,
     originalPrice: 12.99,
-    image: 'https://images.unsplash.com/photo-1614064641936-382048cb123f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image:
+      'https://images.unsplash.com/photo-1614064641936-382048cb123f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
     category: 'plan',
   },
 ];

@@ -1,6 +1,7 @@
 import React from 'react';
-import type { Product } from '../types';
 import { LuMinus, LuPlus } from 'react-icons/lu';
+
+import type { Product } from '../types';
 
 interface ProductCardProps {
   product: Product;
@@ -83,7 +84,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <div className="flex items-center justify-between mt-auto pt-2">
           <div className="flex items-center border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
             <button
-              onClick={() => onQuantityChange(product.id, Math.max(0, quantity - 1))}
+              onClick={() =>
+                onQuantityChange(product.id, Math.max(0, quantity - 1))
+              }
               className="p-1.5 text-slate-500 hover:text-slate-700 hover:bg-slate-100 transition-colors"
               aria-label="Decrease quantity"
             >

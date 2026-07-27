@@ -58,7 +58,7 @@ export const Configurator: React.FC = () => {
 
   return (
     <div className="mx-auto py-0 md:py-12 w-full flex flex-col xl:flex-row justify-between items-start gap-7.25">
-      {/* <div className="w-full flex flex-col">
+      <div className="w-full flex flex-col">
         <h1 className="block md:hidden text-3xl font-bold text-slate-900 text-center">
           Let&nbsp;s get started!
         </h1>
@@ -112,7 +112,7 @@ export const Configurator: React.FC = () => {
             )}
           </StepAccordionItem>
         ))}
-      </div> */}
+      </div>
 
       <div className="mt-8">
         <CheckoutSummary cart={cart} onQuantityChange={handleQuantityChange} />
