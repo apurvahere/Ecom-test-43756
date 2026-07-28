@@ -18,6 +18,7 @@ export const CheckoutItem: React.FC<CheckoutItemProps> = ({
   const originalTotal = product.originalPrice
     ? product.originalPrice * quantity
     : undefined;
+  const isPlan = product.category === 'plan';
 
   return (
     <div className="flex items-center justify-between">
@@ -34,42 +35,52 @@ export const CheckoutItem: React.FC<CheckoutItemProps> = ({
         </span>
       </div>
 
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-4">
         {/* Compact Quantity Selector */}
-        <div className="flex items-center bg-white border border-slate-200 rounded overflow-hidden shadow-sm h-7">
-          <button
-            onClick={() =>
-              onQuantityChange(product.id, Math.max(0, quantity - 1))
-            }
-            className="px-2 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors h-full flex items-center justify-center"
-            aria-label="Decrease quantity"
-          >
-            <LuMinus size={12} strokeWidth={3} />
-          </button>
-          <span className="w-6 text-center text-[13px] font-semibold text-slate-700">
-            {quantity}
-          </span>
-          <button
-            onClick={() => onQuantityChange(product.id, quantity + 1)}
-            className="px-2 text-slate-500 hover:text-slate-800 hover:bg-slate-50 transition-colors h-full flex items-center justify-center"
-            aria-label="Increase quantity"
-          >
-            <LuPlus size={12} strokeWidth={3} />
-          </button>
-        </div>
+        {!isPlan && (
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() =>
+                onQuantityChange(product.id, Math.max(0, quantity - 1))
+              }
+              disabled={quantity === 0}
+              className={`w-5 h-5 rounded flex items-center justify-center transition-colors shrink-0 ${
+                quantity === 0
+                  ? 'border-2 border-slate-100 bg-transparent text-slate-300 cursor-not-allowed'
+                  : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+              }`}
+              aria-label="Decrease quantity"
+            >
+              <LuMinus size={12} strokeWidth={2.5} />
+            </button>
+            <span className="w-3 text-center text-sm leading-4 font-medium text-slate-900 shrink-0">
+              {quantity}
+            </span>
+            <button
+              onClick={() => onQuantityChange(product.id, quantity + 1)}
+              className="w-5 h-5 rounded bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors shrink-0"
+              aria-label="Increase quantity"
+            >
+              <LuPlus size={12} strokeWidth={2.5} />
+            </button>
+          </div>
+        )}
 
         {/* Pricing */}
-        <div className="flex flex-col md:flex-row items-center gap-0.5 md:gap-2 min-w-11.25 md:min-w-22.5 justify-end">
+        <div className="flex flex-col md:flex-row lg:flex-col items-center gap-0.5 md:gap-2 lg:gap-0 min-w-10 md:min-w-22.5 lg:min-w-10 justify-end">
           {originalTotal !== undefined && originalTotal > itemTotal && (
-            <span className="text-slate-400 text-[13px] line-through font-medium">
+            <span className="text-slate-400 text-sm md:text-base lg:text-sm leading-4 line-through font-medium">
               ${originalTotal.toFixed(2)}
+              {isPlan && '/mo'}
             </span>
           )}
 
           <span
-            className={`font-bold text-[15px] ${product.price === 0 ? 'text-indigo-600' : 'text-indigo-600'}`}
+            className={`font-semibold text-sm md:text-base lg:text-sm leading-4 ${product.price === 0 ? 'text-indigo-600' : 'text-indigo-600'}`}
           >
-            {product.price === 0 ? 'FREE' : `$${itemTotal.toFixed(2)}`}
+            {product.price === 0
+              ? 'FREE'
+              : `$${itemTotal.toFixed(2)}${isPlan ? '/mo' : ''}`}
           </span>
         </div>
       </div>

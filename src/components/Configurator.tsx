@@ -16,7 +16,14 @@ const steps: StepData[] = [
 
 export const Configurator: React.FC = () => {
   const [activeStep, setActiveStep] = useState<string>('cameras');
-  const [cart, setCart] = useState<Record<string, CartItem>>({});
+  const [cart, setCart] = useState<Record<string, CartItem>>({
+    'cam-v4': { productId: 'cam-v4', quantity: 1, color: 'White' },
+    'cam-pan-v3': { productId: 'cam-pan-v3', quantity: 2, color: 'White' },
+    'sense-motion': { productId: 'sense-motion', quantity: 2 },
+    'sense-hub': { productId: 'sense-hub', quantity: 1 },
+    microsd: { productId: 'microsd', quantity: 2 },
+    'cam-unlimited': { productId: 'cam-unlimited', quantity: 1 },
+  });
 
   const handleQuantityChange = (productId: string, quantity: number) => {
     setCart((prev) => {
@@ -51,13 +58,22 @@ export const Configurator: React.FC = () => {
     }));
   };
 
-  const selectedCamerasCount = Object.values(cart).reduce(
-    (acc, item) => acc + item.quantity,
-    0
-  );
+  const getCategoryCount = (stepId: string) => {
+    let category = '';
+    if (stepId === 'cameras') category = 'camera';
+    else if (stepId === 'sensors') category = 'sensor';
+    else if (stepId === 'extra') category = 'accessory';
+    else if (stepId === 'plan') category = 'plan';
+
+    return Object.values(cart).reduce((acc, item) => {
+      const product = mockProducts.find((p) => p.id === item.productId);
+      if (product?.category === category) return acc + item.quantity;
+      return acc;
+    }, 0);
+  };
 
   return (
-    <div className="mx-auto py-0 md:py-12 w-full flex flex-col xl:flex-row justify-between items-start gap-7.25">
+    <div className="mx-auto py-0 md:py-0 w-full flex flex-col xl:flex-row justify-between items-start md:gap-7.25 max-w-[1735px]">
       <div className="w-full flex flex-col">
         <h1 className="block md:hidden text-3xl font-bold text-slate-900 text-center">
           Let&nbsp;s get started!
@@ -73,15 +89,25 @@ export const Configurator: React.FC = () => {
               setActiveStep(activeStep === step.id ? '' : step.id)
             }
             summary={
-              step.id === 'cameras' && selectedCamerasCount > 0
-                ? `${selectedCamerasCount} selected`
+              getCategoryCount(step.id) > 0
+                ? `${getCategoryCount(step.id)} selected`
                 : undefined
             }
           >
-            {step.id === 'cameras' && (
-              <div className="bg-indigo-50/30 -mx-6 sm:-mx-8 px-6 sm:px-8 py-6 rounded-b-2xl border-t border-slate-100">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
-                  {mockProducts.map((product) => (
+            <div className="bg-indigo-50/30 rounded-b-2xl border-t border-slate-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-2 2xl:grid-cols-3 gap-3.75">
+                {mockProducts
+                  .filter((product) => {
+                    if (step.id === 'cameras')
+                      return product.category === 'camera';
+                    if (step.id === 'sensors')
+                      return product.category === 'sensor';
+                    if (step.id === 'extra')
+                      return product.category === 'accessory';
+                    if (step.id === 'plan') return product.category === 'plan';
+                    return false;
+                  })
+                  .map((product) => (
                     <div key={product.id} className="w-full">
                       <ProductCard
                         product={product}
@@ -92,29 +118,24 @@ export const Configurator: React.FC = () => {
                       />
                     </div>
                   ))}
-                </div>
+              </div>
 
+              {index < steps.length - 1 && (
                 <div className="mt-6 flex justify-center">
                   <button
-                    onClick={() => setActiveStep('plan')}
+                    onClick={() => setActiveStep(steps[index + 1].id)}
                     className="px-6 py-2.5 border border-indigo-600 text-indigo-700 bg-white hover:bg-indigo-50 font-medium rounded-lg transition-colors flex items-center justify-center min-w-[250px]"
                   >
-                    Next: Choose your {steps[index + 1]?.id || 'next step'}
+                    Next: {steps[index + 1].title}
                   </button>
                 </div>
-              </div>
-            )}
-
-            {step.id !== 'cameras' && (
-              <div className="py-8 text-center text-slate-500">
-                Content for {step.title} goes here.
-              </div>
-            )}
+              )}
+            </div>
           </StepAccordionItem>
         ))}
       </div>
 
-      <div className="mt-8">
+      <div className="w-full xl:max-w-100">
         <CheckoutSummary cart={cart} onQuantityChange={handleQuantityChange} />
       </div>
     </div>

@@ -1,5 +1,24 @@
 import { type Product } from '../types';
 
+import cam1 from '../assets/product/cam-1.png';
+import cam1White from '../assets/product/cam-1-white.png';
+import cam1Gray from '../assets/product/cam-1-gray.png';
+import cam1Black from '../assets/product/cam-1-black.png';
+
+import cam2 from '../assets/product/cam-2.png';
+import cam2White from '../assets/product/cam-2-white.png';
+import cam2Black from '../assets/product/cam-2-black.png';
+
+import cam3 from '../assets/product/cam-3.png';
+import cam3White from '../assets/product/cam-3-white.png';
+import cam3Black from '../assets/product/cam-3-black.png';
+
+import cam4 from '../assets/product/cam-4.png';
+
+import cam5 from '../assets/product/cam-5.png';
+import cam5White from '../assets/product/cam-5-white.png';
+import cam5Black from '../assets/product/cam-5-black.png';
+
 export const mockProducts: Product[] = [
   {
     id: 'cam-v4',
@@ -8,12 +27,11 @@ export const mockProducts: Product[] = [
     price: 27.98,
     originalPrice: 35.98,
     discountBadge: 'Save 22%',
-    image:
-      'https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam1,
     colors: [
-      { name: 'White', hex: '#ffffff' },
-      { name: 'Grey', hex: '#9ca3af' },
-      { name: 'Black', hex: '#000000' },
+      { name: 'White', hex: '#ffffff', image: cam1White },
+      { name: 'Grey', hex: '#9ca3af', image: cam1Gray },
+      { name: 'Black', hex: '#000000', image: cam1Black },
     ],
     category: 'camera',
   },
@@ -24,11 +42,10 @@ export const mockProducts: Product[] = [
     price: 34.98,
     originalPrice: 39.98,
     discountBadge: 'Save 12%',
-    image:
-      'https://images.unsplash.com/photo-1558089687-f282ffcbc126?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam2,
     colors: [
-      { name: 'White', hex: '#ffffff' },
-      { name: 'Black', hex: '#000000' },
+      { name: 'White', hex: '#ffffff', image: cam2White },
+      { name: 'Black', hex: '#000000', image: cam2Black },
     ],
     category: 'camera',
   },
@@ -39,11 +56,10 @@ export const mockProducts: Product[] = [
     price: 69.98,
     originalPrice: 89.98,
     discountBadge: 'Save 22%',
-    image:
-      'https://images.unsplash.com/photo-1585862705417-671bf5e927c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam3,
     colors: [
-      { name: 'White', hex: '#ffffff' },
-      { name: 'Black', hex: '#000000' },
+      { name: 'White', hex: '#ffffff', image: cam3White },
+      { name: 'Black', hex: '#000000', image: cam3Black },
     ],
     category: 'camera',
   },
@@ -52,8 +68,7 @@ export const mockProducts: Product[] = [
     name: 'Wyze Duo Cam Doorbell',
     description: 'Two cameras. Two views. Double the porch protection.',
     price: 69.98,
-    image:
-      'https://images.unsplash.com/photo-1559131397-f84851eb3cb9?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam4,
     category: 'camera',
   },
   {
@@ -61,11 +76,10 @@ export const mockProducts: Product[] = [
     name: 'Wyze Battery Cam Pro',
     description: 'Protect anywhere. See everything in 2.5K HDR.',
     price: 89.98,
-    image:
-      'https://images.unsplash.com/photo-1517420704952-d9f39e95b43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam5,
     colors: [
-      { name: 'White', hex: '#ffffff' },
-      { name: 'Black', hex: '#000000' },
+      { name: 'White', hex: '#ffffff', image: cam5White },
+      { name: 'Black', hex: '#000000', image: cam5Black },
     ],
     category: 'camera',
   },
@@ -75,8 +89,7 @@ export const mockProducts: Product[] = [
     description: 'Detects motion in your home.',
     price: 29.99,
     originalPrice: 59.98,
-    image:
-      'https://images.unsplash.com/photo-1586522564263-2283a00fdfbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam5,
     category: 'sensor',
   },
   {
@@ -85,8 +98,7 @@ export const mockProducts: Product[] = [
     description: 'Connects your sensors to the internet.',
     price: 0,
     originalPrice: 29.92,
-    image:
-      'https://images.unsplash.com/photo-1558089687-f282ffcbc126?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam2,
     category: 'sensor',
   },
   {
@@ -95,8 +107,7 @@ export const mockProducts: Product[] = [
     description: 'Store video locally.',
     price: 20.98,
     originalPrice: 41.96,
-    image:
-      'https://images.unsplash.com/photo-1624434207284-727cf0e6ea8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam1,
     category: 'accessory',
   },
   {
@@ -105,8 +116,7 @@ export const mockProducts: Product[] = [
     description: 'Cloud storage and advanced AI.',
     price: 9.99,
     originalPrice: 12.99,
-    image:
-      'https://images.unsplash.com/photo-1614064641936-382048cb123f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80',
+    image: cam3,
     category: 'plan',
   },
 ];

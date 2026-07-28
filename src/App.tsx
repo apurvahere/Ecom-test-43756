@@ -13,7 +13,7 @@ const Products = () => (
 function App() {
   return (
     <BrowserRouter>
-      <div className="flex flex-col min-h-screen">
+      <div className="flex flex-col min-h-screen w-full">
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Products />} />

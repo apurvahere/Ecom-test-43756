@@ -3,6 +3,7 @@ import type { ElementType } from 'react';
 export interface ColorOption {
   name: string;
   hex: string;
+  image?: string;
 }
 
 export interface Product {

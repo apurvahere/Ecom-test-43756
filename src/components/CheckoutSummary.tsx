@@ -54,7 +54,7 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
     if (!items || items.length === 0) return null;
 
     return (
-      <div className="pt-3.75 border-t border-b border-[#CED6DE]">
+      <div className="pt-3.75 border-t border-[#CED6DE]">
         <h4 className="text-xs leading-4 text-[#A8B2BD] uppercase tracking-wider">
           {title}
         </h4>
@@ -73,9 +73,9 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
   };
 
   return (
-    <div className="bg-[#EDF4FF] md:rounded-2xl p-3.75 sm:p-10 text-slate-900 w-full mx-auto max-w-7xl">
-      <p className="uppercase text-slate-500 font-normal mb-4">Review</p>
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] gap-12 lg:gap-24">
+    <div className="bg-[#EDF4FF] md:rounded-2xl p-3.75 md:px-4 md:py-3 lg:px-5 lg:py-3.75 text-slate-900 w-full mx-auto">
+      <p className="uppercase text-slate-500 font-normal mb-3">Review</p>
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] xl:grid-cols-1 gap-2 lg:gap-13 xl:gap-2.5 p-1.25">
         {/* Left Column - Cart Items */}
         <div>
           <h2 className="text-[22px] tracking-wide mb-1.25">
@@ -93,7 +93,7 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
             {renderGroup('plan', 'Plan')}
 
             {/* Fast Shipping Row */}
-            <div className="flex items-center justify-between py-4">
+            <div className="flex items-center justify-between py-4 border-t border-[#CED6DE]">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-white rounded-lg border border-slate-100 flex items-center justify-center text-teal-600">
                   <LuTruck size={24} />
@@ -102,11 +102,11 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
                   Fast Shipping
                 </span>
               </div>
-              <div className="flex flex-col md:flex-row items-center gap-2">
-                <span className="text-slate-400 text-[13px] line-through font-medium">
+              <div className="flex flex-col md:flex-row lg:flex-col items-center gap-0 md:gap-2.5 lg:gap-0">
+                <span className="text-slate-400 text-sm md:text-base lg:text-sm leading-4 line-through font-medium">
                   $5.99
                 </span>
-                <span className="font-bold text-[15px] text-indigo-600">
+                <span className="font-semibold text-sm md:text-base lg:text-sm leading-4 text-indigo-600">
                   FREE
                 </span>
               </div>
@@ -115,58 +115,57 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
         </div>
 
         {/* Right Column - Summary */}
-        <div className="flex flex-col">
-          <div className="flex items-start gap-4 mb-10">
-            {/* Guarantee Badge */}
-            <img
-              src={SatisfactionBadge}
-              alt="100% Wyze satisfaction guarantee"
-              className="w-[78px] h-[78px] lg:w-[130px] lg:h-[130px] shrink-0 object-contain"
-            />
+        <div className="flex flex-col justify-between md:h-max">
+          <div className="flex flex-row md:flex-col xl:flex-row justify-between">
+            <div className="flex items-start gap-4">
+              {/* Guarantee Badge */}
+              <img
+                src={SatisfactionBadge}
+                alt="100% Wyze satisfaction guarantee"
+                className="w-19.5 h-19.5 lg:w-32.5 lg:h-32.5 xl:w-19.5 xl:h-19.5 shrink-0 object-contain"
+              />
 
-            <div className="pt-2">
-              <h3 className="text-[17px] font-bold mb-2">
-                30-day hassle-free returns
-              </h3>
-              <p className="text-slate-600 text-[14.5px] leading-relaxed">
-                If you're not totally in love with the product, we will refund
-                you 100%.
-              </p>
+              <div className="pt-2 hidden md:block xl:hidden">
+                <h3 className="text-lg font-bold mb-2 leading-relaxed">
+                  30-day hassle-free returns
+                </h3>
+                <p className="text-slate-600 text-lg leading-relaxed">
+                  If you're not totally in love with the product, we will refund
+                  you 100%.
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="flex flex-col gap-4 mt-auto">
-            <div className="flex items-end justify-between">
-              <div className="bg-indigo-600 text-white text-[13px] font-medium px-3 py-1 rounded">
+            <div className="flex flex-col md:flex-row xl:flex-col items-end justify-evenly md:justify-between xl:justify-evenly gap-2">
+              <div className="bg-indigo-600 text-white text-xs md:text-base lg:text-xs leading-[100%] px-2 py-1.25 md:px-3 md:py-1 rounded">
                 as low as ${(totalFinal / 12).toFixed(2)}/mo
               </div>
 
               <div className="flex items-baseline gap-2">
                 {savings > 0 && (
-                  <span className="text-slate-500 line-through text-lg font-medium">
+                  <span className="text-slate-500 line-through text-lg md:text-[22px] lg:text-lg leading-5 font-medium">
                     ${totalOriginal.toFixed(2)}
                   </span>
                 )}
-                <span className="text-indigo-700 font-bold text-4xl">
+                <span className="text-indigo-700 font-bold text-2xl md:text-[28px] lg:text-2xl leading-8">
                   ${totalFinal.toFixed(2)}
                 </span>
               </div>
             </div>
-
+          </div>
+          <div className="flex flex-col mt-auto">
             {savings > 0 && (
-              <p className="text-teal-500 font-semibold text-[13px] text-center mt-2">
+              <p className="text-teal-500 font-semibold text-xs md:text-[13px] text-center mt-2.5 md:mt-2">
                 Congrats! You're saving ${savings.toFixed(2)} on your security
                 bundle!
               </p>
             )}
-
-            <button className="w-full bg-[#4f46e5] hover:bg-[#4338ca] text-white font-bold py-4 rounded-xl text-lg transition-colors shadow-sm mt-2">
+            <button className="w-full bg-[#4f46e5] hover:bg-[#4338ca] text-white font-bold py-3 px-4 rounded text-lg transition-colors shadow-sm mt-1 md:mt-2">
               Checkout
             </button>
-
             <a
               href="#"
-              className="text-center text-slate-500 text-sm hover:text-slate-700 hover:underline italic mt-2"
+              className="text-center text-slate-500 text-xs md:text-sm hover:text-slate-700 hover:underline italic underline mt-2"
             >
               Save my system for later
             </a>

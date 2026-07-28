@@ -26,7 +26,9 @@ export const StepAccordionItem: React.FC<StepAccordionItemProps> = ({
   const Icon = step.icon;
 
   return (
-    <div className="border-b-[0.5px] border-[#1F1F1F] w-full bg-white">
+    <div
+      className={`border-b-[0.5px] border-[#1F1F1F] w-full ${isOpen ? 'bg-[#EDF4FF] rounded-lg border-b-0!' : 'bg-white'}`}
+    >
       <div className="py-1.25 px-3.75 border-b-[0.5px] border-[#1F1F1F] h-max">
         <span className="text-[10px] font-semibold text-[#484848] tracking-wider uppercase">
           Step {stepNumber} of {totalSteps}
@@ -71,7 +73,7 @@ export const StepAccordionItem: React.FC<StepAccordionItemProps> = ({
           isOpen ? 'max-h-[2000px] opacity-100 mb-6' : 'max-h-0 opacity-0 mb-0'
         }`}
       >
-        <div className="px-6 sm:px-8 pt-2 pb-4">{children}</div>
+        <div className="px-3.75">{children}</div>
       </div>
     </div>
   );
