@@ -1,53 +1,33 @@
 import React from 'react';
-import { LuTruck } from 'react-icons/lu';
+import toast from 'react-hot-toast';
 
-import SatisfactionBadge from '../assets/Satisfaction-Badge.png';
-import { mockProducts } from '../constants/data';
-import type { CartItem, Product } from '../types';
+import SatisfactionBadge from '../../../assets/Satisfaction-Badge.png';
+import { DeliveryTruckIcon } from '../../../shared/components/icons/DeliveryTruckIcon';
+import type { CartItem, Product } from '../../../shared/types';
 import { CheckoutItem } from './CheckoutItem';
 
 interface CheckoutSummaryProps {
-  cart: Record<string, CartItem>;
-  onQuantityChange: (productId: string, newQuantity: number) => void;
+  groupedItems: Record<string, Array<CartItem & { product: Product }>>;
+  totals: {
+    totalOriginal: number;
+    totalFinal: number;
+    savings: number;
+  };
+  onQuantityChange: (
+    productId: string,
+    newQuantity: number,
+    color?: string
+  ) => void;
+  onSaveForLater: () => void;
 }
 
 export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
-  cart,
+  groupedItems,
+  totals,
   onQuantityChange,
+  onSaveForLater,
 }) => {
-  // Get full product details for items in cart
-  const cartItems = Object.values(cart)
-    .filter((item) => item.quantity > 0)
-    .map((item) => ({
-      ...item,
-      product: mockProducts.find((p) => p.id === item.productId) as Product,
-    }))
-    .filter((item) => item.product !== undefined);
-
-  // Group by category
-  const groupedItems = cartItems.reduce(
-    (acc, item) => {
-      const category = item.product.category || 'accessory';
-      if (!acc[category]) acc[category] = [];
-      acc[category].push(item);
-      return acc;
-    },
-    {} as Record<string, typeof cartItems>
-  );
-
-  // Calculate totals
-  let totalOriginal = 0;
-  let totalFinal = 0;
-
-  cartItems.forEach((item) => {
-    const qty = item.quantity;
-    const price = item.product.price * qty;
-    const original = (item.product.originalPrice || item.product.price) * qty;
-    totalFinal += price;
-    totalOriginal += original;
-  });
-
-  const savings = totalOriginal - totalFinal;
+  const { totalOriginal, totalFinal, savings } = totals;
 
   const renderGroup = (category: string, title: string) => {
     const items = groupedItems[category];
@@ -61,10 +41,13 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
         <div className="flex flex-col gap-3 mt-2 mb-2.5">
           {items.map((item) => (
             <CheckoutItem
-              key={item.productId}
+              key={`${item.productId}-${item.color || 'default'}`}
               product={item.product}
               quantity={item.quantity}
-              onQuantityChange={onQuantityChange}
+              color={item.color}
+              onQuantityChange={(id, qty) =>
+                onQuantityChange(id, qty, item.color)
+              }
             />
           ))}
         </div>
@@ -96,7 +79,7 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
             <div className="flex items-center justify-between py-4 border-t border-[#CED6DE]">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-white rounded-lg border border-slate-100 flex items-center justify-center text-teal-600">
-                  <LuTruck size={24} />
+                  <DeliveryTruckIcon size={30} />
                 </div>
                 <span className="font-medium text-slate-800 text-[15px]">
                   Fast Shipping
@@ -160,11 +143,19 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
                 bundle!
               </p>
             )}
-            <button className="w-full bg-[#4f46e5] hover:bg-[#4338ca] text-white font-bold py-3 px-4 rounded text-lg transition-colors shadow-sm mt-1 md:mt-2">
+            <button
+              onClick={() => toast.success('Proceeding to checkout')}
+              className="w-full bg-[#4f46e5] hover:bg-[#4338ca] text-white font-bold py-3 px-4 rounded text-lg transition-colors shadow-sm mt-1 md:mt-2"
+            >
               Checkout
             </button>
             <a
               href="#"
+              onClick={(e) => {
+                e.preventDefault();
+                onSaveForLater();
+                toast.success('System saved for later');
+              }}
               className="text-center text-slate-500 text-xs md:text-sm hover:text-slate-700 hover:underline italic underline mt-2"
             >
               Save my system for later

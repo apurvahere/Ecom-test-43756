@@ -14,8 +14,9 @@ export interface Product {
   originalPrice?: number;
   discountBadge?: string;
   colors?: ColorOption[];
-  image: string;
+  image: string | ElementType;
   category?: 'camera' | 'sensor' | 'accessory' | 'plan';
+  imageType?: 'Image' | 'Icon';
 }
 
 export interface CartItem {

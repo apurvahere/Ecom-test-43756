@@ -1,8 +1,9 @@
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import React from 'react';
 import { LuChevronDown, LuChevronUp } from 'react-icons/lu';
 
-import type { StepData } from '../types';
+import type { StepData } from '../../../shared/types';
 
 interface StepAccordionItemProps {
   step: StepData;
@@ -27,7 +28,10 @@ export const StepAccordionItem: React.FC<StepAccordionItemProps> = ({
 
   return (
     <div
-      className={`border-b-[0.5px] border-[#1F1F1F] w-full ${isOpen ? 'bg-[#EDF4FF] rounded-lg border-b-0!' : 'bg-white'}`}
+      className={clsx(
+        'border-b-[0.5px] border-[#1F1F1F] w-full',
+        isOpen ? 'bg-[#EDF4FF] rounded-lg border-b-0!' : 'bg-white'
+      )}
     >
       <div className="py-1.25 px-3.75 border-b-[0.5px] border-[#1F1F1F] h-max">
         <span className="text-[10px] font-semibold text-[#484848] tracking-wider uppercase">
@@ -42,11 +46,12 @@ export const StepAccordionItem: React.FC<StepAccordionItemProps> = ({
       >
         <div className="flex items-center gap-2">
           <Icon
-            className={`h-5 w-5 md:w-6.5 md:h-6.5 lg:h-7.5 lg:w-7.5 ${
+            className={clsx(
+              'h-5 w-5 md:w-6.5 md:h-6.5 lg:h-7.5 lg:w-7.5 transition-colors',
               isOpen
                 ? 'text-indigo-600'
                 : 'text-[#6F7882] group-hover:text-slate-600'
-            } transition-colors`}
+            )}
           />
           <h2 className="text-lg md:text-[30px] lg:text-[22px] font-semibold text-slate-900">
             {step.title}
@@ -69,9 +74,10 @@ export const StepAccordionItem: React.FC<StepAccordionItemProps> = ({
 
       {/* Expandable content area */}
       <div
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? 'max-h-[2000px] opacity-100 mb-6' : 'max-h-0 opacity-0 mb-0'
-        }`}
+        className={clsx(
+          'overflow-hidden transition-all duration-300 ease-in-out',
+          isOpen ? 'max-h-[3000px] opacity-100 mb-6' : 'max-h-0 opacity-0 mb-0'
+        )}
       >
         <div className="px-3.75">{children}</div>
       </div>

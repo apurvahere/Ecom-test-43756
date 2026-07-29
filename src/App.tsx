@@ -2,24 +2,21 @@ import './App.css';
 
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 
-import { Configurator } from './components/Configurator';
+import { Configurator } from './features/configurator/components/Configurator';
+import { Layout } from './shared/components/layout/Layout';
 
 const Products = () => (
-  <div className="w-full min-h-screen">
+  <Layout>
     <Configurator />
-  </div>
+  </Layout>
 );
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="flex flex-col min-h-screen w-full">
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Products />} />
-          </Routes>
-        </main>
-      </div>
+      <Routes>
+        <Route path="/" element={<Products />} />
+      </Routes>
     </BrowserRouter>
   );
 }
