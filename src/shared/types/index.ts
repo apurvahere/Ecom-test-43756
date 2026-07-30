@@ -3,6 +3,7 @@ import type { ElementType } from 'react';
 export interface ColorOption {
   name: string;
   hex: string;
+  image?: string;
 }
 
 export interface Product {
@@ -13,8 +14,9 @@ export interface Product {
   originalPrice?: number;
   discountBadge?: string;
   colors?: ColorOption[];
-  image: string;
+  image: string | ElementType;
   category?: 'camera' | 'sensor' | 'accessory' | 'plan';
+  imageType?: 'Image' | 'Icon';
 }
 
 export interface CartItem {

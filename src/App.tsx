@@ -1,26 +1,30 @@
 import './App.css';
 
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
 
-import { Configurator } from './components/Configurator';
+import { Configurator } from './features/configurator/components/Configurator';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { ErrorBoundary } from './shared/components/ErrorBoundary';
+import { Layout } from './shared/components/layout/Layout';
 
-const Products = () => (
-  <div className="w-full min-h-screen">
-    <Configurator />
-  </div>
+const AppLayout = () => (
+  <Layout>
+    <Outlet />
+  </Layout>
 );
 
 function App() {
   return (
-    <BrowserRouter>
-      <div className="flex flex-col min-h-screen">
-        <main className="main-content">
-          <Routes>
-            <Route path="/" element={<Products />} />
-          </Routes>
-        </main>
-      </div>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Configurator />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 
