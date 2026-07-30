@@ -95,6 +95,10 @@ export const CheckoutItem: React.FC<CheckoutItemProps> = ({
             onIncrease={() => onQuantityChange(product.id, quantity + 1)}
             decreaseDisabled={quantity === 0}
             increaseDisabled={quantity > 0 && product.price === 0}
+            maxQuantity={
+              product.colors?.find((c) => c.name === color)?.stock ??
+              product.stock
+            }
             variant="compact"
           />
         )}

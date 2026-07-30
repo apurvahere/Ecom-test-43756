@@ -14,6 +14,7 @@ export const Configurator: React.FC = () => {
     // activeVariants,
     getActiveVariant,
     getVariantQuantity,
+    getProductTotalQuantity,
     handleQuantityChange,
     handleColorChange,
     saveForLater,
@@ -81,6 +82,7 @@ export const Configurator: React.FC = () => {
                             product.id,
                             getActiveVariant(product.id)
                           )}
+                          totalQuantity={getProductTotalQuantity(product.id)}
                           selectedColor={getActiveVariant(product.id)}
                           onQuantityChange={(id, qty) =>
                             handleQuantityChange(id, qty, getActiveVariant(id))

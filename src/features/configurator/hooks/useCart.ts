@@ -59,6 +59,12 @@ export const useCart = () => {
     return cart[key]?.quantity || 0;
   };
 
+  const getProductTotalQuantity = (productId: string) => {
+    return Object.values(cart)
+      .filter((item) => item.productId === productId)
+      .reduce((sum, item) => sum + item.quantity, 0);
+  };
+
   const handleQuantityChange = (
     productId: string,
     quantity: number,
@@ -152,6 +158,7 @@ export const useCart = () => {
     activeVariants,
     getActiveVariant,
     getVariantQuantity,
+    getProductTotalQuantity,
     handleQuantityChange,
     handleColorChange,
     saveForLater,

@@ -26,9 +26,9 @@ export const mockProducts: Product[] = [
     discountBadge: 'Save 22%',
     image: cam1,
     colors: [
-      { name: 'White', hex: '#ffffff', image: cam1White },
-      { name: 'Grey', hex: '#9ca3af', image: cam1Gray },
-      { name: 'Black', hex: '#000000', image: cam1Black },
+      { name: 'White', hex: '#ffffff', image: cam1White, stock: 5 },
+      { name: 'Grey', hex: '#9ca3af', image: cam1Gray, stock: 10 },
+      { name: 'Black', hex: '#000000', image: cam1Black, stock: 2 },
     ],
     category: 'camera',
   },
@@ -42,8 +42,8 @@ export const mockProducts: Product[] = [
     discountBadge: 'Save 12%',
     image: cam2,
     colors: [
-      { name: 'White', hex: '#ffffff', image: cam2White },
-      { name: 'Black', hex: '#000000', image: cam2Black },
+      { name: 'White', hex: '#ffffff', image: cam2White, stock: 3 },
+      { name: 'Black', hex: '#000000', image: cam2Black, stock: 5 },
     ],
     category: 'camera',
   },
@@ -57,8 +57,8 @@ export const mockProducts: Product[] = [
     discountBadge: 'Save 22%',
     image: cam3,
     colors: [
-      { name: 'White', hex: '#ffffff', image: cam3White },
-      { name: 'Black', hex: '#000000', image: cam3Black },
+      { name: 'White', hex: '#ffffff', image: cam3White, stock: 2 },
+      { name: 'Black', hex: '#000000', image: cam3Black, stock: 4 },
     ],
     category: 'camera',
   },
@@ -70,6 +70,7 @@ export const mockProducts: Product[] = [
     price: 69.98,
     image: cam4,
     category: 'camera',
+    stock: 3,
   },
   {
     id: 'battery-pro',
@@ -79,8 +80,8 @@ export const mockProducts: Product[] = [
     price: 89.98,
     image: cam5,
     colors: [
-      { name: 'White', hex: '#ffffff', image: cam5White },
-      { name: 'Black', hex: '#000000', image: cam5Black },
+      { name: 'White', hex: '#ffffff', image: cam5White, stock: 5 },
+      { name: 'Black', hex: '#000000', image: cam5Black, stock: 3 },
     ],
     category: 'camera',
   },
@@ -93,6 +94,7 @@ export const mockProducts: Product[] = [
     originalPrice: 59.98,
     image: cam5,
     category: 'sensor',
+    stock: 3,
   },
   {
     id: 'sense-hub',
@@ -103,6 +105,7 @@ export const mockProducts: Product[] = [
     originalPrice: 29.92,
     image: cam2,
     category: 'sensor',
+    stock: 5,
   },
   {
     id: 'microsd',
@@ -113,6 +116,7 @@ export const mockProducts: Product[] = [
     originalPrice: 41.96,
     image: cam1,
     category: 'accessory',
+    stock: 10,
   },
   {
     id: 'cam-unlimited',
@@ -124,5 +128,6 @@ export const mockProducts: Product[] = [
     image: VisaSecureIcon,
     category: 'plan',
     imageType: 'Icon',
+    stock: 1,
   },
 ];
