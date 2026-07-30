@@ -7,6 +7,7 @@ import { QuantitySelector } from './QuantitySelector';
 interface ProductCardProps {
   product: Product;
   quantity: number;
+  totalQuantity?: number;
   selectedColor?: string;
   onQuantityChange: (productId: string, newQuantity: number) => void;
   onColorChange: (productId: string, colorName: string) => void;
@@ -15,12 +16,16 @@ interface ProductCardProps {
 export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   quantity,
+  totalQuantity = quantity,
   selectedColor,
   onQuantityChange,
   onColorChange,
 }) => {
-  const isSelected = quantity > 0;
+  const isSelected = totalQuantity > 0;
   const isPlan = product.category === 'plan';
+  const maxStock =
+    product.colors?.find((c) => c.name === selectedColor)?.stock ??
+    product.stock;
 
   return (
     <div
@@ -103,36 +108,53 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         )}
 
         {/* Bottom actions and price */}
-        <div className="flex items-center justify-between mt-auto pt-2">
-          <QuantitySelector
-            quantity={quantity}
-            onDecrease={() =>
-              onQuantityChange(product.id, Math.max(0, quantity - 1))
-            }
-            onIncrease={() => onQuantityChange(product.id, quantity + 1)}
-            decreaseDisabled={
-              quantity === 0 || (product.price === 0 && quantity < 0)
-            }
-            increaseDisabled={
-              (quantity > 0 && product.price === 0) || (isPlan && quantity >= 1)
-            }
-          />
+        <div className="flex flex-col gap-1 mt-auto pt-2">
+          <div className="flex items-center justify-between">
+            <QuantitySelector
+              quantity={quantity}
+              onDecrease={() =>
+                onQuantityChange(product.id, Math.max(0, quantity - 1))
+              }
+              onIncrease={() => onQuantityChange(product.id, quantity + 1)}
+              decreaseDisabled={
+                quantity === 0 || (product.price === 0 && quantity < 0)
+              }
+              increaseDisabled={
+                (quantity > 0 && product.price === 0) ||
+                (isPlan && quantity >= 1)
+              }
+              maxQuantity={maxStock}
+            />
 
-          <div className="flex flex-col items-end">
-            <div className="flex lg:flex-col items-center gap-1.5 lg:gap-0.75">
-              {product.originalPrice && (
-                <span className="text-red-500 text-sm md:text-base leading-[100%] line-through decoration-red-500/50">
-                  ${product.originalPrice.toFixed(2)}
-                  {isPlan ? '/mo' : ''}
+            <div className="flex flex-col items-end">
+              <div className="flex lg:flex-col items-center gap-1.5 lg:gap-0.75">
+                {product.originalPrice && (
+                  <span className="text-red-500 text-sm md:text-base leading-[100%] line-through decoration-red-500/50">
+                    ${product.originalPrice.toFixed(2)}
+                    {isPlan ? '/mo' : ''}
+                  </span>
+                )}
+                <span className="text-slate-900 text-sm leading-[100%] md:text-base">
+                  {product.price === 0
+                    ? 'FREE'
+                    : `$${product.price.toFixed(2)}${isPlan ? '/mo' : ''}`}
                 </span>
-              )}
-              <span className="text-slate-900 text-sm leading-[100%] md:text-base">
-                {product.price === 0
-                  ? 'FREE'
-                  : `$${product.price.toFixed(2)}${isPlan ? '/mo' : ''}`}
-              </span>
+              </div>
             </div>
           </div>
+          {/* to show out of stock or quantity left in stock.  */}
+          {/* {maxStock !== undefined && (
+            <span
+              className={clsx(
+                'text-xss font-medium leading-none',
+                quantity >= maxStock ? 'text-red-500' : 'text-slate-400'
+              )}
+            >
+              {quantity >= maxStock
+                ? 'Out of stock'
+                : `${maxStock - quantity} left in stock`}
+            </span>
+          )} */}
         </div>
       </div>
     </div>
