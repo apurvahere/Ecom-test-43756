@@ -29,12 +29,12 @@ export const StepAccordionItem: React.FC<StepAccordionItemProps> = ({
   return (
     <div
       className={clsx(
-        'border-b-[0.5px] border-[#1F1F1F] w-full',
-        isOpen ? 'bg-[#EDF4FF] rounded-lg border-b-0!' : 'bg-white'
+        'border-b-[0.5px] border-ui-border-dark w-full',
+        isOpen ? 'bg-ui-blue-50 rounded-lg border-b-0!' : 'bg-white'
       )}
     >
-      <div className="py-1.25 px-3.75 border-b-[0.5px] border-[#1F1F1F] h-max">
-        <span className="text-[10px] font-semibold text-[#484848] tracking-wider uppercase">
+      <div className="py-1.25 px-3.75 border-b-[0.5px] border-ui-border-dark h-max">
+        <span className="text-xxs font-semibold text-ui-gray-800 tracking-wider uppercase">
           Step {stepNumber} of {totalSteps}
         </span>
       </div>
@@ -50,7 +50,7 @@ export const StepAccordionItem: React.FC<StepAccordionItemProps> = ({
               'h-5 w-5 md:w-6.5 md:h-6.5 lg:h-7.5 lg:w-7.5 transition-colors',
               isOpen
                 ? 'text-indigo-600'
-                : 'text-[#6F7882] group-hover:text-slate-600'
+                : 'text-ui-gray-500 group-hover:text-slate-600'
             )}
           />
           <h2 className="text-lg md:text-[30px] lg:text-[22px] font-semibold text-slate-900">

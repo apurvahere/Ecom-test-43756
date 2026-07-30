@@ -7,7 +7,7 @@ export const Header: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200 shadow-sm">
-      <div className="mx-auto max-w-[1735px] px-4 sm:px-6 xl:px-0">
+      <div className="mx-auto max-w-[1735px] px-4 sm:px-6 xl:px-8 2xl:px-0">
         <div className="flex h-16 justify-between items-center">
           <div className="flex items-center gap-2">
             <Link to="/" className="flex items-center">

@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import React from 'react';
-import { LuMinus, LuPlus } from 'react-icons/lu';
 
 import type { Product } from '../../../shared/types';
+import { QuantitySelector } from './QuantitySelector';
 
 interface CheckoutItemProps {
   product: Product;
@@ -87,39 +87,16 @@ export const CheckoutItem: React.FC<CheckoutItemProps> = ({
       <div className="flex items-center gap-4">
         {/* Compact Quantity Selector */}
         {!isPlan && (
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() =>
-                onQuantityChange(product.id, Math.max(0, quantity - 1))
-              }
-              disabled={quantity === 0}
-              className={clsx(
-                'w-5 h-5 rounded flex items-center justify-center transition-colors shrink-0',
-                quantity === 0
-                  ? 'border-2 border-slate-100 bg-transparent text-slate-300 cursor-not-allowed'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer'
-              )}
-              aria-label="Decrease quantity"
-            >
-              <LuMinus size={12} strokeWidth={2.5} />
-            </button>
-            <span className="w-3 text-center text-sm leading-4 font-medium text-slate-900 shrink-0">
-              {quantity}
-            </span>
-            <button
-              onClick={() => onQuantityChange(product.id, quantity + 1)}
-              className={clsx(
-                'w-5 h-5 rounded flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors shrink-0',
-                quantity > 0 && product.price === 0
-                  ? 'border border-[#CED6DE] bg-[#F1F1F2] text-[#575757] cursor-not-allowed'
-                  : 'border border-slate-200 bg-white cursor-pointer'
-              )}
-              aria-label="Increase quantity"
-              disabled={quantity > 0 && product.price === 0}
-            >
-              <LuPlus size={12} strokeWidth={2.5} />
-            </button>
-          </div>
+          <QuantitySelector
+            quantity={quantity}
+            onDecrease={() =>
+              onQuantityChange(product.id, Math.max(0, quantity - 1))
+            }
+            onIncrease={() => onQuantityChange(product.id, quantity + 1)}
+            decreaseDisabled={quantity === 0}
+            increaseDisabled={quantity > 0 && product.price === 0}
+            variant="compact"
+          />
         )}
 
         {/* Pricing */}

@@ -1,8 +1,8 @@
 import clsx from 'clsx';
 import React from 'react';
-import { LuMinus, LuPlus } from 'react-icons/lu';
 
 import type { Product } from '../../../shared/types';
+import { QuantitySelector } from './QuantitySelector';
 
 interface ProductCardProps {
   product: Product;
@@ -33,7 +33,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
     >
       {/* Badge */}
       {product.discountBadge && (
-        <span className="absolute top-5 left-3 bg-indigo-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full z-10 tracking-wide">
+        <span className="absolute top-5 left-3 bg-indigo-600 text-white text-xxs font-bold px-2 py-0.5 rounded-full z-10 tracking-wide">
           {product.discountBadge}
         </span>
       )}
@@ -64,7 +64,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <h3 className="text-slate-900 font-semibold text-sm md:text-lg lg:text-base">
             {product.name}
           </h3>
-          <p className="text-slate-500 text-[10px] md:text-xs leading-relaxed flex-1">
+          <p className="text-slate-500 text-xxs md:text-xs leading-relaxed flex-1">
             {product.description}{' '}
             <a href="#" className="text-indigo-600 font-medium underline">
               Learn More
@@ -94,7 +94,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
                     className="w-5 h-5 object-contain"
                   />
                 )}
-                <span className="text-[12px] font-medium text-slate-800">
+                <span className="text-xs font-medium text-slate-800">
                   {color.name}
                 </span>
               </button>
@@ -104,43 +104,19 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Bottom actions and price */}
         <div className="flex items-center justify-between mt-auto pt-2">
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() =>
-                onQuantityChange(product.id, Math.max(0, quantity - 1))
-              }
-              disabled={quantity === 0 || (product.price === 0 && quantity < 0)}
-              className={clsx(
-                'w-5 h-5 rounded flex items-center justify-center transition-colors shrink-0',
-                quantity === 0 || (product.price === 0 && quantity < 0)
-                  ? 'border-2 border-slate-100 bg-transparent text-slate-300 cursor-not-allowed disabled:bg-[#F1F1F2] disabled:border-[#CED6DE]'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer'
-              )}
-              aria-label="Decrease quantity"
-            >
-              <LuMinus size={12} strokeWidth={2.5} />
-            </button>
-            <span className="w-4 text-center text-base leading-5 font-medium text-slate-900 shrink-0">
-              {quantity}
-            </span>
-            <button
-              onClick={() => onQuantityChange(product.id, quantity + 1)}
-              className={clsx(
-                'w-5 h-5 rounded bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-50 transition-colors shrink-0',
-                (quantity > 0 && product.price === 0) ||
-                  (isPlan && quantity >= 1)
-                  ? 'border-2 border-slate-100 bg-transparent text-slate-300 cursor-not-allowed disabled:bg-[#F1F1F2] disabled:border-[#CED6DE]'
-                  : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer'
-              )}
-              aria-label="Increase quantity"
-              disabled={
-                (quantity > 0 && product.price === 0) ||
-                (isPlan && quantity >= 1)
-              }
-            >
-              <LuPlus size={12} strokeWidth={2.5} />
-            </button>
-          </div>
+          <QuantitySelector
+            quantity={quantity}
+            onDecrease={() =>
+              onQuantityChange(product.id, Math.max(0, quantity - 1))
+            }
+            onIncrease={() => onQuantityChange(product.id, quantity + 1)}
+            decreaseDisabled={
+              quantity === 0 || (product.price === 0 && quantity < 0)
+            }
+            increaseDisabled={
+              (quantity > 0 && product.price === 0) || (isPlan && quantity >= 1)
+            }
+          />
 
           <div className="flex flex-col items-end">
             <div className="flex lg:flex-col items-center gap-1.5 lg:gap-0.75">

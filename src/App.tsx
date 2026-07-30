@@ -1,23 +1,30 @@
 import './App.css';
 
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom';
 
 import { Configurator } from './features/configurator/components/Configurator';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { ErrorBoundary } from './shared/components/ErrorBoundary';
 import { Layout } from './shared/components/layout/Layout';
 
-const Products = () => (
+const AppLayout = () => (
   <Layout>
-    <Configurator />
+    <Outlet />
   </Layout>
 );
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Products />} />
-      </Routes>
-    </BrowserRouter>
+    <ErrorBoundary>
+      <BrowserRouter>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<Configurator />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 

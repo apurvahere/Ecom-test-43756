@@ -34,8 +34,8 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
     if (!items || items.length === 0) return null;
 
     return (
-      <div className="pt-3.75 border-t border-[#CED6DE]">
-        <h4 className="text-xs leading-4 text-[#A8B2BD] uppercase tracking-wider">
+      <div className="pt-3.75 border-t border-ui-slate-300">
+        <h4 className="text-xs leading-4 text-ui-gray-400 uppercase tracking-wider">
           {title}
         </h4>
         <div className="flex flex-col gap-3 mt-2 mb-2.5">
@@ -56,7 +56,7 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
   };
 
   return (
-    <div className="bg-[#EDF4FF] md:rounded-2xl p-3.75 md:px-4 md:py-3 lg:px-5 lg:py-3.75 text-slate-900 w-full mx-auto">
+    <div className="bg-ui-blue-50 md:rounded-2xl p-3.75 md:px-4 md:py-3 lg:px-5 lg:py-3.75 text-slate-900 w-full mx-auto">
       <p className="uppercase text-slate-500 font-normal mb-3">Review</p>
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_400px] xl:grid-cols-1 gap-2 lg:gap-13 xl:gap-2.5 p-1.25">
         {/* Left Column - Cart Items */}
@@ -76,7 +76,7 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
             {renderGroup('plan', 'Plan')}
 
             {/* Fast Shipping Row */}
-            <div className="flex items-center justify-between py-4 border-t border-[#CED6DE]">
+            <div className="flex items-center justify-between py-4 border-t border-ui-slate-300">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-white rounded-lg border border-slate-100 flex items-center justify-center text-teal-600">
                   <DeliveryTruckIcon size={30} />
@@ -145,7 +145,7 @@ export const CheckoutSummary: React.FC<CheckoutSummaryProps> = ({
             )}
             <button
               onClick={() => toast.success('Proceeding to checkout')}
-              className="w-full bg-[#4f46e5] hover:bg-[#4338ca] text-white font-bold py-3 px-4 rounded text-lg transition-colors shadow-sm mt-1 md:mt-2"
+              className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded text-lg transition-colors shadow-sm mt-1 md:mt-2"
             >
               Checkout
             </button>

@@ -104,7 +104,7 @@ export const useCart = () => {
 
     return Object.values(cart).reduce((acc, item) => {
       const product = mockProducts.find((p) => p.id === item.productId);
-      if (product?.category === category) return acc + 1; // Count each distinct variant item as 1 selection
+      if (product?.category === category) return acc + 1;
       return acc;
     }, 0);
   };
